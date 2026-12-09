@@ -123,57 +123,9 @@
   }
 
   /* =========================================================
-     BARRA FIXA DO CELULAR
-
-     Ela só aparece quando o formulário NÃO está à vista. Enquanto ele está
-     na tela, a barra seria concorrência dele — dois caminhos para a mesma
-     ação, disputando o mesmo polegar.
-
-     O IntersectionObserver observa o cartão do formulário, não a posição de
-     rolagem: assim a regra continua valendo se o layout mudar de altura.
-     Sem suporte, a barra fica escondida — ela é reforço, não o único
-     caminho para o cadastro.
-     ========================================================= */
-  (function barraFixa() {
-    var dock = document.getElementById("dock");
-    var alvo = document.getElementById("cardForm");
-    if (!dock || !alvo || !("IntersectionObserver" in window)) return;
-
-    dock.hidden = false;
-
-    var obs = new IntersectionObserver(function (entradas) {
-      dock.classList.toggle("is-on", !entradas[0].isIntersecting);
-    }, { threshold: 0 });
-
-    obs.observe(alvo);
-
-    /* Depois do cadastro a barra não tem mais o que oferecer: o cartão de
-       confirmação substitui o formulário, e insistir em "quero o material"
-       ali seria pedir de novo o que a pessoa acabou de fazer. */
-    window.esconderDock = function () {
-      obs.disconnect();
-      dock.classList.remove("is-on");
-    };
-  })();
-
-  /* Cada gancho avisa de ONDE a pessoa voltou para o formulário — é o que
-     mostra, depois, qual deles vale a pena manter. */
-  Array.prototype.forEach.call(document.querySelectorAll(".js-ancora"), function (a) {
-    a.addEventListener("click", function () {
-      var local = a.getAttribute("data-escolher") ? "card-" + a.getAttribute("data-escolher")
-                : a.closest("header") ? "header"
-                : a.closest(".dock")  ? "barra-fixa"
-                : a.closest("#equipe") ? "equipe"
-                : "faixa-final";
-      track("clique_ancora", { local: local });
-    });
-  });
-
-  /* =========================================================
      ESCOLHA DO VADE-MECUM
 
-     Os dados só abrem depois da escolha: é o passo 1 do cartão. Os cards
-     da seção de baixo (data-escolher) marcam a opção e levam ao formulário.
+     Os dados só abrem depois da escolha: é o passo 1 do cartão.
      ========================================================= */
   var dados = document.getElementById("dados");
   var radios = document.querySelectorAll('input[name="concurso"]');
@@ -193,16 +145,6 @@
       clearErroEscolha();
       track("escolha_vade_mecum", { concurso: r.value });
       abrirDados(true);
-    });
-  });
-
-  Array.prototype.forEach.call(document.querySelectorAll("[data-escolher]"), function (a) {
-    a.addEventListener("click", function () {
-      var r = document.querySelector('input[name="concurso"][value="' + a.getAttribute("data-escolher") + '"]');
-      if (r && !r.checked) {
-        r.checked = true;
-        r.dispatchEvent(new Event("change", { bubbles: true }));
-      }
     });
   });
 
@@ -401,8 +343,6 @@
 
     if (cardForm) cardForm.hidden = true;
     cardOk.hidden = false;
-
-    if (typeof window.esconderDock === "function") window.esconderDock();
 
     cardOk.scrollIntoView({ behavior: "smooth", block: "center" });
   }

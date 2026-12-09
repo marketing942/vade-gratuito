@@ -5,8 +5,8 @@
    títulos, Rajdhani na interface, ouro #AF9256 sobre preto,
    fios de 1px em ouro translúcido e grão por cima de tudo.
 
-   A página captura o lead e entrega o PDF na hora: o
-   formulário aparece junto com a dobra, sem espera.
+   Página curta de cadastro: escolhe o Vade-Mecum, preenche
+   e o PDF baixa na hora.
 
    O destaque dentro de um título troca a COR, nunca a
    fonte: ouro claro puxando para brasa.
@@ -209,24 +209,6 @@ strong, .hero__lead strong { color: var(--gold-pale); font-weight: 700; }
   justify-content: space-between; gap: 16px;
 }
 .brand img { width: 128px; height: auto; }
-/* Só o selo recebe o margin-left:auto. Pondo nos dois, o auto de cada um
-   abre um vão no meio e o selo acaba no centro da barra, longe do botão com
-   quem ele forma par. */
-.header__live {
-  display: inline-flex; align-items: center; gap: 9px;
-  font-family: var(--font-title); font-size: 12px; font-weight: 700;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--gold-pale);
-  padding: 8px 14px; border: 1px solid var(--border);
-  background: rgba(214,69,44,.08);
-  margin-left: auto;
-}
-/* Em tela estreita o selo sai e o botão fica: entre informar o horário e
-   dar o caminho da inscrição, o caminho vale mais. */
-@media (max-width: 560px) {
-  .header__live { display: none; }
-  .header__in > .btn { padding: 9px 14px; font-size: .76rem; }
-}
-
 /* ─── HERO ────────────────────────────────────────────── */
 /* Os paddings são curtos de propósito: em notebook (~860px úteis) a hero
    inteira — título, contagem, aviso e o formulário com o botão — precisa
@@ -236,135 +218,6 @@ strong, .hero__lead strong { color: var(--gold-pale); font-weight: 700; }
 /* O fundo desce 10% além da seção para que o degradê do pé termine dentro
    da próxima, sem emenda visível. */
 .hero__bg { position: absolute; inset: 0 0 -10%; z-index: -2; pointer-events: none; }
-
-/* ─── A ENTRADA DO EMBLEMA CPPEM ──────────────────────────────
-   Toda a marcação de tempo da cena mora nestas duas medidas. O instante do
-   impacto é a soma das duas, e é com essa soma que clarão, anéis, costura e
-   tremor são atrasados — por isso a cena continua sincronizada se você mexer
-   nos números, sem precisar recalcular cada delay na mão.
-
-   --ch-entra  quando a cena começa
-   --ch-voo    quanto dura o voo até o encontro
-   --ch-bate   o instante do impacto (derivado)
-   ───────────────────────────────────────────────────────── */
-.hero {
-  --ch-entra: .25s;
-  --ch-voo:   .85s;
-  --ch-bate:  calc(var(--ch-entra) + var(--ch-voo));
-  /* Onde o encontro acontece. O clarão e os anéis leem daqui, então mover o
-     par move o estouro junto. */
-  /* No celular o par sobe para 24%: a coluna é única e, no meio da hero, ele
-     nasceria inteiro atrás do cartão do formulário. Lá em cima ele divide
-     espaço só com o título, que tem entrelinhas para ele respirar. */
-  --ch-x: 50%;
-  --ch-y: 24%;
-}
-/* No desktop o emblema vai para a direita, na faixa livre entre o fim das
-   linhas da descrição e a borda do cartão — e não no meio do parágrafo, onde
-   ele disputava a leitura letra a letra. */
-@media (min-width: 980px) { .hero { --ch-x: 52.5%; --ch-y: 46%; } }
-
-/* O tamanho do emblema vem da ALTURA (--ch-alt). */
-.choque {
-  --ch-alt: clamp(190px, 27vw, 330px);
-  position: absolute; left: var(--ch-x); top: var(--ch-y);
-  transform: translate(-50%, -50%);
-  animation: choqueAcalma 2.4s var(--ch-entra) both;
-}
-/* A cena nasce acesa, estoura no impacto e desce para o brilho de fundo —
-   senão o par continuaria competindo com o texto que vive por cima dele.
-   35,4% de 2,4s = 0,85s, exatamente o --ch-voo. */
-@keyframes choqueAcalma {
-  0%, 35.4% { opacity: .92; filter: brightness(1); }
-  37%       { opacity: 1;   filter: brightness(2.1) drop-shadow(0 0 34px rgba(255,190,120,.95)); }
-  100%      { opacity: .55; filter: brightness(1); }
-}
-
-/* O par é quem treme: as marcas já têm a animação do voo, e duas animações
-   de transform no mesmo elemento se anulam. */
-.choque__par {
-  display: flex; align-items: center; justify-content: center;
-  animation: choqueTremor .5s var(--ch-bate) cubic-bezier(.36,.07,.19,.97) both;
-}
-@keyframes choqueTremor {
-  10%  { transform: translate(-6px, 3px) rotate(-.5deg); }
-  25%  { transform: translate(7px, -4px) rotate(.5deg); }
-  40%  { transform: translate(-5px, 2px); }
-  55%  { transform: translate(3px, -1px); }
-  100% { transform: none; }
-}
-
-/* O EMBLEMA. A página serve PM, PC e PP, então o topo leva só a marca do
-   CPPEM: o leão desce grande e desfocado e "pousa" no instante do impacto
-   (--ch-bate), quando clarão, risco e anéis estouram em volta dele. */
-.choque__emblema {
-  height: var(--ch-alt); width: calc(var(--ch-alt) * 400 / 465); flex: none;
-  background: url("public/emblema-leao.webp") no-repeat center / contain;
-  animation: chPousa var(--ch-voo) var(--ch-entra) cubic-bezier(.55,0,.85,.35) both;
-}
-@keyframes chPousa {
-  0%   { transform: scale(2.4); opacity: 0; filter: blur(10px); }
-  30%  { opacity: 1; }
-  100% { transform: scale(1);   opacity: 1; filter: blur(0); }
-}
-
-/* ─── O ESTOURO ───────────────────────────────────────── */
-.impacto { position: absolute; inset: 0; pointer-events: none; }
-.impacto > * {
-  position: absolute; left: var(--ch-x); top: var(--ch-y);
-  transform: translate(-50%, -50%);
-}
-.impacto__clarao {
-  width: 150vmax; height: 150vmax; border-radius: 50%; opacity: 0;
-  background: radial-gradient(circle, rgba(255,250,235,1) 0%, rgba(255,190,120,.65) 7%, rgba(214,69,44,.22) 20%, transparent 42%);
-  animation: chClarao .7s var(--ch-bate) ease-out both;
-}
-@keyframes chClarao { 0% { opacity: 0; } 9% { opacity: 1; } 100% { opacity: 0; } }
-
-/* O risco horizontal que rasga a tela no instante da batida. */
-.impacto__risco {
-  width: 140vw; height: 2px; opacity: 0;
-  background: linear-gradient(90deg, transparent, rgba(255,106,69,.8) 30%, #fff 50%, rgba(255,106,69,.8) 70%, transparent);
-  box-shadow: 0 0 20px rgba(255,190,120,.9);
-  animation: chRisco .85s var(--ch-bate) cubic-bezier(.2,.9,.3,1) both;
-}
-@keyframes chRisco {
-  0%   { transform: translate(-50%, -50%) scaleX(0); opacity: 1; }
-  35%  { opacity: 1; }
-  100% { transform: translate(-50%, -50%) scaleX(1); opacity: 0; }
-}
-
-.impacto__anel {
-  width: 60px; height: 60px; border-radius: 50%;
-  border: 3px solid var(--gold-pale);
-  box-shadow: 0 0 24px rgba(255,106,69,.8), inset 0 0 24px rgba(255,106,69,.5);
-  opacity: 0;
-  animation: chAnel .95s var(--ch-bate) cubic-bezier(.1,.7,.3,1) both;
-}
-.impacto__anel--2 { animation-delay: calc(var(--ch-bate) + .1s);  border-color: var(--ember-hot); }
-.impacto__anel--3 { animation-delay: calc(var(--ch-bate) + .22s); border-width: 1px; }
-@keyframes chAnel {
-  0%   { transform: translate(-50%, -50%) scale(0);  opacity: 1; }
-  100% { transform: translate(-50%, -50%) scale(22); opacity: 0; border-width: 0; }
-}
-
-/* Escurece as bordas, o topo (onde passa o menu) e o pé (emenda com a seção
-   seguinte), preservando um miolo aceso atrás do título. */
-.hero__shade {
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(180deg, rgba(10,10,11,.7) 0%, transparent 16%, transparent 62%, var(--bg) 94%),
-    radial-gradient(120% 90% at 52% 36%, transparent 46%, rgba(10,10,11,.6) 100%);
-}
-/* Véu leve da esquerda até o meio, onde mora o texto. É de propósito mais
-   fraco que o da isolada: lá a sombra cobria um retrato aceso, aqui cobre um
-   emblema escuro — o mesmo véu apagaria o leão junto. */
-@media (min-width: 980px) {
-  .hero__shade::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(90deg, rgba(10,10,11,.88) 0%, rgba(10,10,11,.52) 30%, transparent 56%);
-  }
-}
 
 .hero__grid {
   position: absolute; inset: 0; opacity: .3;
@@ -384,30 +237,17 @@ strong, .hero__lead strong { color: var(--gold-pale); font-weight: 700; }
 @keyframes breathe {
   50% { opacity: .62; transform: translate(-50%, -50%) scale(.93); }
 }
-/* A ordem do HTML é a do celular: texto → formulário → contagem/professora.
-   No desktop as áreas recolocam a contagem embaixo do texto, à esquerda, e o
-   formulário sobe para a coluna da direita, atravessando as duas linhas. */
+/* Página de cadastro: uma coluna só, estreita e centralizada. */
 .hero__in {
-  position: relative; display: grid; gap: 28px; align-items: start;
-  grid-template-areas: "main" "form" "after";
+  position: relative; display: flex; flex-direction: column; gap: 24px;
+  max-width: 520px; text-align: center;
 }
-.pitch        { grid-area: main; }
-.cadastro     { grid-area: form; }
-.pitch__after { grid-area: after; }
-
-@media (min-width: 980px) {
-  .hero { padding: 40px 0 72px; }
-  .hero__in {
-    grid-template-columns: 1fr 400px;
-    grid-template-areas: "main form" "after form";
-    column-gap: 48px; row-gap: 24px;
-  }
-}
+.pitch .eyebrow { margin-bottom: 14px; }
 
 .hero__title {
   font-family: var(--font-title); font-weight: 800; color: #fff;
-  font-size: clamp(1.9rem, 4.4vw, 2.9rem); line-height: 1.05;
-  letter-spacing: -.02em; margin-bottom: 14px;
+  font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.08;
+  letter-spacing: -.02em; margin-bottom: 12px;
 }
 .hero__kicker {
   display: block; font-size: 13px; font-weight: 700;
@@ -415,43 +255,13 @@ strong, .hero__lead strong { color: var(--gold-pale); font-weight: 700; }
   color: var(--gold); margin-bottom: 8px;
 }
 .hero__lead {
-  color: var(--text-dim); font-size: 1.05rem; max-width: 56ch;
-  margin-bottom: 18px;
+  color: var(--text-dim); font-size: 1.05rem; max-width: 46ch;
+  margin: 0 auto;
 }
-
-/* Os três argumentos da oferta, um por linha, com o check em ouro. */
-.checks { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.checks li { display: flex; gap: 12px; align-items: flex-start; color: var(--text-dim); }
-.checks svg {
-  width: 22px; height: 22px; flex: none; margin-top: 3px; padding: 3px;
-  fill: none; stroke: var(--gold-pale); stroke-width: 2.6;
-  stroke-linecap: round; stroke-linejoin: round;
-  border: 1px solid var(--border-active); background: rgba(175,146,86,.12);
-}
-.checks b { color: var(--gold-pale); font-weight: 700; }
-
-/* ─── ASSINATURA NA HERO ──────────────────────────────── */
-.prof {
-  display: flex; align-items: center; gap: 14px;
-  padding-top: 18px; border-top: 1px solid var(--border-soft);
-}
-.prof img {
-  width: 52px; height: auto; flex: none;
-  filter: drop-shadow(0 0 12px rgba(175,146,86,.35));
-}
-.prof figcaption { display: flex; flex-direction: column; }
-.prof > figcaption > b {
-  font-family: var(--font-title); font-weight: 700; color: var(--gold-pale);
-}
-.prof span { font-size: .9rem; color: var(--text-mute); }
-.prof span b { color: var(--gold); font-weight: 700; }
 
 /* ─── CADASTRO ────────────────────────────────────────── */
-@media (min-width: 980px) {
-  .cadastro { position: sticky; top: calc(var(--nav-h) + 24px); }
-}
 .cadastro__card {
-  position: relative;
+  position: relative; text-align: left;
   padding: 28px 24px;
   background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
   border: 1px solid var(--border);
@@ -475,7 +285,7 @@ strong, .hero__lead strong { color: var(--gold-pale); font-weight: 700; }
   color: var(--text-dim); font-size: .98rem; margin-top: 8px;
 }
 
-.form { margin-top: 22px; display: flex; flex-direction: column; gap: 16px; }
+.form { margin-top: 0; display: flex; flex-direction: column; gap: 16px; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label {
   font-family: var(--font-title); font-size: 12px; font-weight: 600;
@@ -507,7 +317,7 @@ strong, .hero__lead strong { color: var(--gold-pale); font-weight: 700; }
 .note b { color: var(--gold-pale); }
 
 /* ─── CARTÃO DE CONFIRMAÇÃO ───────────────────────────── */
-.cadastro__card--ok { text-align: center; }
+.cadastro__card.cadastro__card--ok { text-align: center; }
 .cadastro__card--ok .btn { margin-top: 14px; }
 .ok__check {
   display: grid; place-items: center; width: 56px; height: 56px;
@@ -524,85 +334,6 @@ strong, .hero__lead strong { color: var(--gold-pale); font-weight: 700; }
   font-family: var(--font-title); font-size: 1.2rem; color: var(--gold-pale);
   font-variant-numeric: tabular-nums;
 }
-/* ─── QUEM PREPAROU ───────────────────────────────────── */
-.section--prof { background: var(--bg-2); }
-
-.bio { display: grid; gap: 28px; align-items: center; }
-@media (min-width: 860px) {
-  .bio { grid-template-columns: 300px 1fr; gap: 48px; }
-}
-
-.bio__foto { position: relative; }
-.bio__foto--emblema {
-  display: grid; place-items: center; padding: 28px;
-  aspect-ratio: 1; max-width: 300px; margin: 0 auto; width: 100%;
-  border: 1px solid var(--border);
-  background: radial-gradient(circle at 50% 45%, rgba(214,69,44,.18), transparent 65%), var(--bg-3);
-  clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
-}
-.bio__foto--emblema img {
-  width: 72%; height: auto;
-  filter: drop-shadow(0 0 28px rgba(175,146,86,.35));
-}
-
-.bio__lead { color: var(--text-dim); font-size: 1.05rem; margin: 14px 0 22px; }
-
-/* ─── SEÇÃO DE CONTEÚDO ───────────────────────────────── */
-.section { padding: 56px 0; border-top: 1px solid var(--border-soft); }
-@media (min-width: 720px) { .section { padding: 72px 0; } }
-.section__head { text-align: center; max-width: 640px; margin: 0 auto 40px; }
-
-.cards { display: grid; gap: 20px; }
-@media (min-width: 760px) { .cards { grid-template-columns: repeat(3, 1fr); } }
-.card {
-  padding: 26px 22px; background: var(--bg-2);
-  border: 1px solid var(--border-soft);
-  transition: border-color .2s var(--ease), transform .2s var(--ease);
-}
-.card:hover { border-color: var(--border); transform: translateY(-3px); }
-.card b {
-  display: block; font-family: var(--font-title); font-size: 13px;
-  font-weight: 700; letter-spacing: .2em; color: var(--gold-dark);
-  margin-bottom: 12px;
-}
-.card h3 {
-  font-family: var(--font-title); font-size: 1.22rem; font-weight: 700;
-  color: var(--gold-pale); margin-bottom: 8px;
-}
-.card p { color: var(--text-dim); font-size: .98rem; }
-
-.cta-faixa {
-  margin-top: 0; padding: 26px 24px;
-  display: flex; flex-direction: column; align-items: center; gap: 18px;
-  text-align: center;
-  border: 1px solid var(--border);
-  background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
-}
-.cta-faixa p { font-family: var(--font-title); font-size: 1.15rem; }
-.cta-faixa b { color: var(--gold-pale); }
-@media (min-width: 720px) {
-  .cta-faixa { flex-direction: row; justify-content: space-between; text-align: left; }
-}
-
-/* ─── BARRA FIXA DO CELULAR ───────────────────────────── */
-/* Entra deslizando de baixo quando o formulário sai da tela (o script põe
-   .is-on). No desktop não existe: lá o formulário é sticky e já acompanha a
-   rolagem o tempo todo. */
-.dock {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-  background: rgba(10,10,11,.94);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid var(--border);
-  transform: translateY(110%); transition: transform .35s var(--ease);
-}
-.dock.is-on { transform: none; }
-.dock__txt { display: flex; flex-direction: column; line-height: 1.2; }
-.dock__txt b { font-family: var(--font-title); color: var(--gold-pale); font-size: .98rem; }
-.dock__txt small { font-size: 11px; color: var(--ember-hot); letter-spacing: .08em; text-transform: uppercase; }
-@media (min-width: 980px) { .dock { display: none; } }
-
 /* ─── FOOTER ──────────────────────────────────────────── */
 .footer { padding: 40px 0; border-top: 1px solid var(--border-soft); }
 .footer__in {
@@ -622,10 +353,6 @@ strong, .hero__lead strong { color: var(--gold-pale); font-weight: 700; }
     animation-delay: 0ms !important;
     transition-duration: .001ms !important;
   }
-  /* O choque não "some" aqui: cada animação dele tem fill `both`, então
-     zerar duração e atraso entrega o quadro final — o emblema já
-     pousado, estouro extinto. Quem pediu menos movimento vê
-     a cena pronta, não uma tela vazia. */
 }
 
 /* ─── ESCOLHA DO VADE-MECUM ───────────────────────────── */
@@ -683,19 +410,3 @@ strong, .hero__lead strong { color: var(--gold-pale); font-weight: 700; }
 .js .dados:not(.is-open) { display: none; }
 .dados.is-open { animation: dadosAbre .35s var(--ease) both; }
 @keyframes dadosAbre { from { opacity: 0; transform: translateY(-6px); } }
-
-/* Cards dos três Vade-Mecuns: o botão desce para o pé do card. */
-.card--vm { display: flex; flex-direction: column; }
-.card__lista {
-  flex: 1; margin-bottom: 20px; list-style: none;
-  display: flex; flex-direction: column; gap: 7px;
-}
-.card__lista li {
-  position: relative; padding-left: 16px;
-  color: var(--text-dim); font-size: .95rem; line-height: 1.45;
-}
-.card__lista li::before {
-  content: ""; position: absolute; left: 0; top: .55em;
-  width: 6px; height: 6px; background: var(--gold);
-  transform: rotate(45deg);
-}

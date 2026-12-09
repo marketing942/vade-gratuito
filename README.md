@@ -1,7 +1,9 @@
 # Vade-Mecum 2026 — PMPE, PCPE e PPPE, material gratuito do CPPEM
 
-Landing de captura. A pessoa **escolhe** o Vade-Mecum (Polícia Militar,
-Civil ou Penal), preenche os dados e recebe o PDF **na hora**.
+Página curta de cadastro: título, uma linha de chamada e o formulário,
+numa coluna só. A pessoa **escolhe** o Vade-Mecum (Polícia Militar, Civil ou
+Penal), preenche os dados e recebe o PDF **na hora**. Sem animação de
+entrada e sem seções extras, de propósito.
 
 ```
 escolhe PM / PC / PP → abrem os campos de dados
@@ -25,10 +27,8 @@ do arquivo (ex.: `-v2`) para furar o cache.
 ## A escolha
 
 O passo 1 do cartão são três opções (rádios `name="concurso"`). Os campos de
-dados ficam recolhidos até a escolha; sem JS eles aparecem normalmente. Os
-cards da seção "Escolha o seu" têm `data-escolher="pmpe|pcpe|pppe"`: marcam
-a opção e levam ao formulário. Enviar sem escolher mostra o erro no passo 1
-e não dispara Lead.
+dados ficam recolhidos até a escolha; sem JS eles aparecem normalmente.
+Enviar sem escolher mostra o erro no passo 1 e não dispara Lead.
 
 ## Arquivos
 
@@ -37,7 +37,7 @@ index.html   a página
 styles.css   sistema visual (Oxanium + Rajdhani, ouro sobre preto)
 script.js    CONFIG, validação, tracking, envio e entrega do PDF
 vercel.json  cleanUrls + cache; força o PDF a baixar em vez de abrir
-public/      logo, emblemas, favicons e os três PDFs
+public/      logo, favicons e os três PDFs
 ```
 
 ## Download instantâneo
@@ -84,9 +84,8 @@ site **não tem emissor próprio**: nada de `fbq`, push de Lead ou
 (Lead duplicado).
 
 Eventos no dataLayer: `escolha_vade_mecum` (com `concurso`),
-`clique_ancora` (com `local`: header, barra-fixa, equipe, faixa-final,
-card-pmpe/pcpe/pppe), `cadastro_material` e `download_material` (com
-`concurso` e `origem`: auto ou botao).
+`cadastro_material` e `download_material` (com `concurso` e `origem`: auto
+ou botao).
 
 ## Validação
 
@@ -95,11 +94,3 @@ card-pmpe/pcpe/pppe), `cadastro_material` e `download_material` (com
 - **E-mail**: formato.
 - **WhatsApp**: 11 dígitos com o 9 na frente. A máscara própria só entra se
   a da PixelX não estiver ativa.
-
-## A entrada do topo
-
-O emblema do CPPEM desce grande e desfocado e "pousa" no centro; no
-instante do pouso estouram clarão, risco horizontal e anéis, com um tremor
-curto. Só a marca do CPPEM, sem brasão: a página serve PM, PC e PP. Tudo em
-CSS, sem JS, e nada do conteúdo espera a animação. Os tempos ficam em
-`--ch-entra` e `--ch-voo` no `styles.css`.

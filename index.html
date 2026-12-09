@@ -35,7 +35,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="public/emblema-leao.webp" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -51,85 +50,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="brand" href="#topo" aria-label="CPPEM Concursos Públicos">
       <img src="public/logo-cppem.png" alt="CPPEM Concursos Públicos" width="700" height="239">
     </a>
-    <span class="header__live" aria-hidden="true">
-      <span class="dot"></span>PDF gratuito
-    </span>
-    <!-- Gancho 1 de 5. Sempre à vista. -->
-    <a class="btn btn--sm js-ancora" href="#cadastro"><span>Baixar grátis</span></a>
   </div>
 </header>
 
 <main id="topo">
 
 <section class="hero">
-  <!-- Fundo: a entrada do emblema do CPPEM, a malha e o clarão. Ver README. -->
   <div class="hero__bg" aria-hidden="true">
-    <div class="choque">
-      <div class="choque__par">
-        <span class="choque__emblema"></span>
-      </div>
-    </div>
-
-    <span class="hero__shade"></span>
     <span class="hero__grid"></span>
-
-    <div class="impacto">
-      <span class="impacto__clarao"></span>
-      <span class="impacto__risco"></span>
-      <span class="impacto__anel"></span>
-      <span class="impacto__anel impacto__anel--2"></span>
-      <span class="impacto__anel impacto__anel--3"></span>
-    </div>
-
     <span class="hero__glow"></span>
   </div>
 
   <div class="wrap hero__in">
 
-    <!-- ─── coluna esquerda: a oferta ─────────────────── -->
     <div class="pitch">
       <span class="eyebrow eyebrow--selo">Material gratuito · 2026</span>
-
-      <h1 class="hero__title">
-        Vade-Mecum grátis para o seu <em>concurso em Pernambuco</em>
-      </h1>
-
+      <h1 class="hero__title">Vade-Mecum <em>grátis</em> para o seu concurso em PE</h1>
       <p class="hero__lead">
-        Escolha o seu — <strong>Polícia Militar</strong>, <strong>Polícia Civil</strong> ou
-        <strong>Polícia Penal</strong> — e receba a legislação do concurso reunida em um só PDF,
-        organizada pela <strong>equipe especialista do CPPEM</strong>.
+        Escolha o da <strong>PM</strong>, <strong>PC</strong> ou <strong>PP</strong> de Pernambuco,
+        preparado pela equipe especialista do CPPEM. O download é imediato.
       </p>
-
-      <ul class="checks">
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
-          <span><b>Tudo em um arquivo</b> para estudar no celular ou imprimir</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
-          <span><b>Organizado por especialistas</b> em concursos policiais</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
-          <span><b>Download na hora</b>, logo depois do cadastro</span>
-        </li>
-      </ul>
     </div>
 
-    <!-- ─── coluna direita: o formulário ──────────────── -->
     <div class="cadastro" id="cadastro">
 
       <!-- Estado 1: o formulário. -->
       <div class="cadastro__card" id="cardForm">
-        <span class="cadastro__eyebrow">Acesso gratuito</span>
-        <h2 class="cadastro__titulo">Escolha o seu <em>Vade-Mecum</em></h2>
-        <p class="cadastro__sub">Selecione o concurso, preencha os dados e o download começa na hora.</p>
 
         <!-- ⚠ NOMENCLATURA CANÔNICA — TRACKING.md §6.0. Não é estilo, é o
              VÍNCULO: trocar um destes nomes faz o Lead não chegar ao Meta.
 
-               <form>   id = IPEyzyfmJhKQEYIXAlZH (o id do painel da PixelX,
-                             o mesmo das outras landings do CPPEM)
+               <form>   id = IPEyzyfmJhKQEYIXAlZH (o id do painel da PixelX)
                         name = lead_form
                nome     id = lead_name   name = name
                e-mail   id = lead_email  name = email
@@ -141,10 +92,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
              do script.js PROPAGA quando os dados são válidos. -->
         <form class="form" name="lead_form" id="IPEyzyfmJhKQEYIXAlZH" novalidate>
 
-          <!-- PASSO 1: a escolha. O value de cada opção é a chave do
-               CATALOGO no script.js (PDF, aba da planilha, nome do arquivo).
-               O name "concurso" fica fora da nomenclatura canônica de
-               propósito: não é campo de pixel. -->
+          <!-- PASSO 1: a escolha. O value é a chave do CATALOGO no script.js.
+               O name "concurso" fica fora da nomenclatura canônica: não é
+               campo de pixel. -->
           <fieldset class="escolha" id="escolha">
             <legend class="escolha__legenda"><b>1</b> Qual concurso você vai fazer?</legend>
 
@@ -169,35 +119,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <!-- PASSO 2: os dados. Fica recolhido até a escolha. -->
           <div class="dados" id="dados">
-          <p class="escolha__legenda"><b>2</b> Para onde enviamos?</p>
+            <p class="escolha__legenda"><b>2</b> Para onde enviamos?</p>
 
-          <div class="field">
-            <label for="lead_name">Nome e sobrenome</label>
-            <input type="text" id="lead_name" name="name" autocomplete="name"
-                   placeholder="Maria Silva" required>
-            <span class="error" data-error-for="name"></span>
-          </div>
+            <div class="field">
+              <label for="lead_name">Nome e sobrenome</label>
+              <input type="text" id="lead_name" name="name" autocomplete="name"
+                     placeholder="Maria Silva" required>
+              <span class="error" data-error-for="name"></span>
+            </div>
 
-          <div class="field">
-            <label for="lead_email">E-mail</label>
-            <input type="email" id="lead_email" name="email" autocomplete="email"
-                   inputmode="email" placeholder="seunome@email.com" required>
-            <span class="error" data-error-for="email"></span>
-          </div>
+            <div class="field">
+              <label for="lead_email">E-mail</label>
+              <input type="email" id="lead_email" name="email" autocomplete="email"
+                     inputmode="email" placeholder="seunome@email.com" required>
+              <span class="error" data-error-for="email"></span>
+            </div>
 
-          <div class="field">
-            <label for="lead_phone">WhatsApp</label>
-            <input type="text" id="lead_phone" name="phone" class="pxa_mask_phone"
-                   inputmode="tel" autocomplete="tel" placeholder="(81) 9 9999-9999" required>
-            <span class="error" data-error-for="phone"></span>
-          </div>
+            <div class="field">
+              <label for="lead_phone">WhatsApp</label>
+              <input type="text" id="lead_phone" name="phone" class="pxa_mask_phone"
+                     inputmode="tel" autocomplete="tel" placeholder="(81) 9 9999-9999" required>
+              <span class="error" data-error-for="phone"></span>
+            </div>
 
-          <button type="submit" class="btn btn--block" id="lead_submit">
-            <span>Baixar meu Vade-Mecum</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
-          </button>
+            <button type="submit" class="btn btn--block" id="lead_submit">
+              <span>Baixar meu Vade-Mecum</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+            </button>
 
-          <p class="note">100% gratuito · Seus dados estão seguros · Sem spam.</p>
+            <p class="note">100% gratuito · Seus dados estão seguros · Sem spam.</p>
           </div>
         </form>
       </div>
@@ -215,135 +165,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           Não apareceu? Toque no botão abaixo.
         </p>
 
-        <a class="btn btn--block" id="okDownload"
-           href="#" download>
+        <a class="btn btn--block" id="okDownload" href="#" download>
           <span>Baixar novamente</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
         </a>
 
-        <p class="note">
-          Bons estudos! Fique de olho no seu <b>WhatsApp</b> e <b>e-mail</b>:
-          a equipe CPPEM manda novidades do seu concurso por lá.
-        </p>
+        <p class="note">Bons estudos! Fique de olho no seu <b>WhatsApp</b> e <b>e-mail</b>.</p>
       </div>
 
-    </div>
-
-    <!-- Assinatura da equipe: depois do formulário no HTML para não atrasá-lo
-         no celular; no desktop o grid a devolve para baixo do texto. -->
-    <div class="pitch__after">
-      <figure class="prof">
-        <img src="public/emblema-leao.webp" alt="" width="400" height="465" loading="lazy" decoding="async">
-        <figcaption>
-          <b>Equipe especialista CPPEM</b>
-          <span>Preparação focada em <b>concursos policiais</b> de Pernambuco</span>
-        </figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ─── OS TRÊS VADE-MECUNS ──────────────────────────── -->
-<!-- Cada card é também um atalho: "Quero este" já marca a opção no
-     formulário (data-escolher) e leva a pessoa até ele. -->
-<section class="section" id="conteudo">
-  <div class="wrap">
-    <div class="section__head">
-      <span class="eyebrow">Escolha o seu</span>
-      <h2 class="h2">Um Vade-Mecum para cada <em>concurso policial de PE</em></h2>
-    </div>
-
-    <div class="cards">
-      <article class="card card--vm">
-        <b>PMPE · 216 páginas</b>
-        <h3>Polícia Militar de Pernambuco</h3>
-        <ul class="card__lista">
-          <li>Constituição Federal de 1988</li>
-          <li><strong>Estatuto dos Militares de Pernambuco</strong></li>
-          <li>Legislação penal especial: abuso de autoridade, tortura, Maria da Penha, crimes hediondos, drogas e mais</li>
-          <li>ECA, Estatuto da Pessoa Idosa e Estatuto da Juventude</li>
-        </ul>
-        <a class="btn btn--ghost btn--block js-ancora" href="#cadastro" data-escolher="pmpe"><span>Quero o da PM</span></a>
-      </article>
-      <article class="card card--vm">
-        <b>PCPE · 324 páginas</b>
-        <h3>Polícia Civil de Pernambuco</h3>
-        <ul class="card__lista">
-          <li>Constituição Federal e Constituição de Pernambuco</li>
-          <li><strong>Código Penal e Código de Processo Penal</strong></li>
-          <li>Legislação penal especial, prisão temporária e Juizados Especiais</li>
-          <li><strong>Estatuto do Policial Civil</strong> e Estatuto do Servidor de PE</li>
-        </ul>
-        <a class="btn btn--ghost btn--block js-ancora" href="#cadastro" data-escolher="pcpe"><span>Quero o da PC</span></a>
-      </article>
-      <article class="card card--vm">
-        <b>PPPE · 563 páginas</b>
-        <h3>Polícia Penal de Pernambuco</h3>
-        <ul class="card__lista">
-          <li>Constituição Federal e Constituição de Pernambuco</li>
-          <li><strong>Lei de Execução Penal</strong> e Sistema Penitenciário Federal</li>
-          <li>Código Penal, Código de Processo Penal e legislação penal especial</li>
-          <li>Lavagem de dinheiro, crimes de trânsito, eleitorais e Estatuto do Desarmamento</li>
-          <li>Legislação estadual do servidor e da Polícia Penal</li>
-        </ul>
-        <a class="btn btn--ghost btn--block js-ancora" href="#cadastro" data-escolher="pppe"><span>Quero o da PP</span></a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ─── QUEM PREPAROU ────────────────────────────────── -->
-<section class="section section--prof" id="equipe">
-  <div class="wrap bio">
-    <figure class="bio__foto bio__foto--emblema">
-      <img src="public/emblema-leao.webp" alt="Emblema do CPPEM" width="400" height="465" loading="lazy" decoding="async">
-    </figure>
-
-    <div class="bio__txt">
-      <span class="eyebrow">Quem preparou</span>
-      <h2 class="h2">A equipe especialista do <em>CPPEM</em></h2>
-      <p class="bio__lead">
-        Os Vade-Mecuns foram montados pelo time de professores do <strong>CPPEM Concursos
-        Públicos</strong>, que prepara candidatos para as carreiras policiais de
-        Pernambuco. Reunimos nos materiais o que a gente mesmo usa em sala de aula —
-        para você estudar a legislação do jeito certo desde o primeiro dia.
-      </p>
-
-      <!-- Gancho 3 de 5: logo depois de saber quem fez o material. -->
-      <a class="btn js-ancora" href="#cadastro">
-        <span>Quero meu Vade-Mecum</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ─── FECHO ────────────────────────────────────────── -->
-<section class="section section--fecho">
-  <div class="wrap">
-    <!-- Gancho 4 de 5: o fecho da página. -->
-    <div class="cta-faixa">
-      <p>PM, PC ou PP: <b>gratuito</b> e com <b>download imediato</b>.</p>
-      <a class="btn btn--lg js-ancora" href="#cadastro">
-        <span>Baixar agora</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
-      </a>
     </div>
   </div>
 </section>
 
 </main>
-
-<!-- ─── BARRA FIXA DO CELULAR (gancho 5 de 5) ────────────
-     Só no celular, e só depois que o formulário sai da tela. Some de vez
-     depois do cadastro. -->
-<div class="dock" id="dock" hidden>
-  <div class="dock__txt">
-    <b>Vade-Mecum 2026</b>
-    <small>PM · PC · PP grátis</small>
-  </div>
-  <a class="btn btn--sm js-ancora" href="#cadastro"><span>Baixar grátis</span></a>
-</div>
 
 <footer class="footer">
   <div class="wrap footer__in">
