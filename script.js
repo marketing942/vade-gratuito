@@ -1,22 +1,23 @@
 /* =========================================================
-   CPPEM · LIVE DE REDAÇÃO — Prof.ª Shayenne · 27/11, 19h30
+   CPPEM · VADE-MECUM 2026 — PMPE, PCPE e PPPE, grátis
    -----------------------------------------------------
    A página tem um trabalho só: capturar o lead e entregar o
-   PDF. O caminho é sempre o mesmo, sem bifurcação:
+   PDF NA HORA. O caminho é sempre o mesmo:
 
-     submit → valida → dispara o Lead → grava na planilha
-            → troca o cartão → conta 5s → baixa o PDF
+     escolhe o concurso → abre os dados
+     submit → valida → dispara o Lead (painel)
+            → baixa o PDF → troca o cartão → grava na planilha
 
-   O Lead é disparado ANTES da gravação e da troca de tela
-   (TRACKING.md §7.6): qualquer coisa que tire o visitante da
-   página depois disso já encontra o evento enviado.
+   O download acontece DENTRO do submit, sem esperar a
+   planilha: ainda é o gesto do usuário, e é isso que impede
+   o navegador de barrar o download. A gravação vai em
+   paralelo com `keepalive`, então ela termina mesmo que a
+   pessoa feche a aba logo depois de baixar.
 
    O download usa um clique sintético em um <a download> em vez
    de window.location: trocar a location por um PDF faz o
    navegador abrir o visualizador embutido em algumas
-   plataformas (iOS, Android), e aí a pessoa sai da página sem
-   o arquivo salvo. Com o clique, a página continua aberta —
-   é nela que está o link da live.
+   plataformas e a pessoa sai da página.
    ========================================================= */
 (function () {
   "use strict";
@@ -24,38 +25,34 @@
   var CONFIG = {
 
     /* Apps Script publicado como "App da Web" na planilha de leads do CPPEM
-       (o mesmo /exec usado por livepmpe, mentoria-individual e alvorada). O
-       ?aba=NOME escolhe a aba de destino e ela é criada se não existir. */
+       (o mesmo /exec usado pelas outras landings). O ?aba=NOME escolhe a aba
+       de destino e ela é criada se não existir. */
     sheetBase: "https://script.google.com/macros/s/AKfycbxdFplWVSfhTjvyIA7HIWb645xRjGNhBVhTdTf5UMjo0lSpW_A_jCuys0qB4uImKXPQ/exec",
-    sheetAba:  "LIVE_REDACAO_2711",
 
-    /* ⚠ PREENCHER ANTES DE PUBLICAR — link da transmissão no YouTube.
-       Enquanto estiver vazio, o botão "Entrar na live" não aparece no cartão
-       de confirmação: é melhor não oferecer o botão do que levar o inscrito
-       para uma página de erro. O PDF continua sendo entregue normalmente. */
-    youtube: "",
-
-    /* Hora da live, com fuso explícito (-03:00). Sem o fuso, o navegador
-       leria "19:30" como hora LOCAL do visitante, e quem estiver em outro
-       fuso veria a contagem errada. */
-    inicio: "2026-11-27T19:30:00-03:00",
-
-    /* O arquivo entregue. O nome do atributo download é o nome que o
-       inscrito vê na pasta de downloads — por isso ele é descritivo e sem
-       acento, que alguns navegadores truncam. */
-    pdf: "public/material-live-redacao-2711.pdf?v=2",
-
-    /* Segundos de espera antes do download automático. O mesmo número
-       alimenta o texto, a barra e o timer: um lugar só. */
-    esperaDownload: 5,
-
-    /* Rótulo do evento no dataLayer. NÃO vai para a planilha: o backend
-       escreve por nome de coluna e não tem coluna "Produto" — o que separa
-       os leads desta página dos das outras landings é a Pagina URL. */
-    pagina: "Live Redação PMPE 27/11"
+    /* Rótulo do evento no dataLayer. NÃO vai para a planilha: o que separa
+       os leads é a aba de cada Vade-Mecum (CATALOGO) e a Pagina URL. */
+    pagina: "Vade-Mecum 2026"
   };
 
-  var SHEET_URL = CONFIG.sheetBase + "?aba=" + CONFIG.sheetAba;
+  /* =========================================================
+     CATÁLOGO — um lugar só por Vade-Mecum
+
+     A chave é o value do rádio no index.html. Cada item diz qual PDF
+     entregar, com que nome ele é salvo e em que aba da planilha o lead cai
+     (o Apps Script cria a aba se ela não existir). O caminho e o nome do
+     arquivo também aparecem no vercel.json: trocou aqui, troque lá.
+     ========================================================= */
+  var CATALOGO = {
+    pmpe: { nome: "Vade-Mecum PMPE 2026", pdf: "public/vade-mecum-pmpe-2026.pdf", arquivo: "Vade-Mecum PMPE 2026 - CPPEM.pdf", aba: "VADEMECUM_PMPE" },
+    pcpe: { nome: "Vade-Mecum PCPE 2026", pdf: "public/vade-mecum-pcpe-2026.pdf", arquivo: "Vade-Mecum PCPE 2026 - CPPEM.pdf", aba: "VADEMECUM_PCPE" },
+    pppe: { nome: "Vade-Mecum PPPE 2026", pdf: "public/vade-mecum-pppe-2026.pdf", arquivo: "Vade-Mecum PPPE 2026 - CPPEM.pdf", aba: "VADEMECUM_PPPE" }
+  };
+
+  function escolhido() {
+    var r = document.querySelector('input[name="concurso"]:checked');
+    return r && CATALOGO[r.value] ? r.value : "";
+  }
+
 
   /* =========================================================
      Emissor de Lead — Modelo A (TRACKING.md §5): quem dispara é o PAINEL
@@ -163,55 +160,67 @@
      mostra, depois, qual deles vale a pena manter. */
   Array.prototype.forEach.call(document.querySelectorAll(".js-ancora"), function (a) {
     a.addEventListener("click", function () {
-      var local = a.closest("header") ? "header"
+      var local = a.getAttribute("data-escolher") ? "card-" + a.getAttribute("data-escolher")
+                : a.closest("header") ? "header"
                 : a.closest(".dock")  ? "barra-fixa"
-                : a.closest("#professora") ? "professora"
+                : a.closest("#equipe") ? "equipe"
                 : "faixa-final";
       track("clique_ancora", { local: local });
     });
   });
 
   /* =========================================================
-     CONTAGEM PARA AS 19H30
+     ESCOLHA DO VADE-MECUM
+
+     Os dados só abrem depois da escolha: é o passo 1 do cartão. Os cards
+     da seção de baixo (data-escolher) marcam a opção e levam ao formulário.
      ========================================================= */
-  (function contagem() {
-    var box = document.getElementById("countdown");
-    if (!box) return;
+  var dados = document.getElementById("dados");
+  var radios = document.querySelectorAll('input[name="concurso"]');
 
-    var rotulo = box.querySelector(".countdown__label");
-    var elH = document.getElementById("cdH");
-    var elM = document.getElementById("cdM");
-    var elS = document.getElementById("cdS");
-    var alvo = new Date(CONFIG.inicio).getTime();
-
-    function dois(n) { return n < 10 ? "0" + n : String(n); }
-
-    function tick() {
-      var resta = alvo - Date.now();
-
-      /* Passada a hora, a contagem não vira números negativos nem zera: ela
-         sai de cena e o rótulo assume o recado, que é o que importa a partir
-         dali ("já começou"). */
-      if (resta <= 0) {
-        box.classList.add("is-live");
-        if (rotulo) rotulo.textContent = "A live já começou — entre agora";
-        clearInterval(timer);
-        return;
-      }
-
-      var seg = Math.floor(resta / 1000);
-      if (elH) elH.textContent = dois(Math.floor(seg / 3600));
-      if (elM) elM.textContent = dois(Math.floor(seg % 3600 / 60));
-      if (elS) elS.textContent = dois(seg % 60);
+  function abrirDados(foco) {
+    if (!dados || dados.classList.contains("is-open")) return;
+    dados.classList.add("is-open");
+    if (foco && nomeInput && !nomeInput.value) {
+      /* preventScroll: no celular o teclado subindo já leva a tela até lá. */
+      setTimeout(function () { nomeInput.focus({ preventScroll: true }); }, 60);
     }
+  }
 
-    /* O intervalo é criado ANTES do primeiro tick: se a página for aberta já
-       passada a hora, o tick inicial precisa ter o que limpar. Com a ordem
-       invertida ele chamaria clearInterval(undefined) e o relógio seguiria
-       rodando mais um segundo à toa. */
-    var timer = setInterval(tick, 1000);
-    tick();
-  })();
+  Array.prototype.forEach.call(radios, function (r) {
+    r.addEventListener("change", function () {
+      if (!r.checked) return;
+      clearErroEscolha();
+      track("escolha_vade_mecum", { concurso: r.value });
+      abrirDados(true);
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-escolher]"), function (a) {
+    a.addEventListener("click", function () {
+      var r = document.querySelector('input[name="concurso"][value="' + a.getAttribute("data-escolher") + '"]');
+      if (r && !r.checked) {
+        r.checked = true;
+        r.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    });
+  });
+
+  /* Voltou pelo histórico com a opção já marcada: abre direto. */
+  if (escolhido()) abrirDados(false);
+
+  function setErroEscolha(msg) {
+    var fs = document.getElementById("escolha");
+    var span = document.querySelector('[data-error-for="concurso"]');
+    if (fs) fs.classList.add("has-error");
+    if (span) span.textContent = msg;
+  }
+  function clearErroEscolha() {
+    var fs = document.getElementById("escolha");
+    var span = document.querySelector('[data-error-for="concurso"]');
+    if (fs) fs.classList.remove("has-error");
+    if (span) span.textContent = "";
+  }
 
   /* =========================================================
      MÁSCARA DO WHATSAPP
@@ -315,6 +324,12 @@
     var tel   = telefoneInput ? telefoneInput.value.trim() : "";
 
     ["name", "email", "phone"].forEach(clearError);
+    clearErroEscolha();
+
+    if (!escolhido()) {
+      setErroEscolha("Escolha qual Vade-Mecum você quer.");
+      return false;   // sem escolha os dados nem estão à vista
+    }
 
     if (!isNomeCompleto(nome)) { setError("name", "Informe nome e sobrenome."); ok = false; }
     if (!isEmail(email))       { setError("email", "Informe um e-mail válido."); ok = false; }
@@ -338,27 +353,24 @@
   /* =========================================================
      ENTREGA DO PDF
 
-     Um clique sintético num <a download> real (o do cartão), não um link
-     criado na hora: assim o arquivo baixado tem o mesmo nome em qualquer
-     caminho — automático ou botão apertado na mão.
+     O arquivo vem do CATALOGO. O <a id="okDownload"> do cartão recebe o
+     href e o nome do escolhido antes do download, e o automático lê dali:
+     o botão "Baixar novamente" entrega sempre o mesmo arquivo.
      ========================================================= */
-  var baixado = false;
-
   function baixarPDF(origem) {
     var link = document.getElementById("okDownload");
-    if (!link) return;
+    var item = CATALOGO[escolhido()];
+    if (!link || !item) return;
 
-    /* O automático só dispara se a pessoa ainda não apertou o botão; o botão
-       continua funcionando sempre, para quem quiser o arquivo de novo. */
-    if (origem === "auto" && baixado) return;
-    baixado = true;
+    if (origem === "auto") {
+      link.setAttribute("href", item.pdf);
+      link.setAttribute("download", item.arquivo);
+    }
 
-    track("download_material", { origem: origem });
+    track("download_material", { origem: origem, concurso: escolhido() });
 
-    /* Chamar link.click() de dentro do listener do próprio link entraria em
-       recursão: o clique sintético reentra aqui. Por isso o automático usa um
-       <a> temporário com o mesmo href e download, e o manual deixa o
-       navegador seguir o link nativamente. */
+    /* O manual deixa o navegador seguir o link nativamente; chamar
+       link.click() aqui dentro reentraria no próprio listener. */
     if (origem !== "auto") return;
 
     var temp = document.createElement("a");
@@ -370,79 +382,64 @@
     document.body.removeChild(temp);
   }
 
+  var btnBaixar = document.getElementById("okDownload");
+  if (btnBaixar) {
+    btnBaixar.addEventListener("click", function () { baixarPDF("botao"); });
+  }
+
   /* =========================================================
-     TELA DE CONFIRMAÇÃO + CONTAGEM DE 5s
+     TELA DE CONFIRMAÇÃO
      ========================================================= */
   function mostrarConfirmacao() {
     var cardForm = document.getElementById("cardForm");
     var cardOk   = document.getElementById("cardOk");
-    var contador = document.getElementById("okCount");
-    var barra    = document.getElementById("okBar");
-    var btnLive  = document.getElementById("okLive");
-    var btnBaixar= document.getElementById("okDownload");
-
     if (!cardOk) return;
 
-    /* Link da live: sem URL configurada o botão sai da página inteira, em vez
-       de ficar lá prometendo um destino que não existe. */
-    if (btnLive) {
-      if (CONFIG.youtube) {
-        btnLive.href = CONFIG.youtube;
-      } else {
-        btnLive.remove();
-      }
-    }
-
-    /* O botão manual e o automático passam pelo mesmo caminho, só mudando a
-       origem — é o que mantém o evento de download igual nos dois casos. */
-    if (btnBaixar) {
-      btnBaixar.addEventListener("click", function () { baixarPDF("botao"); });
-    }
+    var nome = document.getElementById("okNome");
+    var item = CATALOGO[escolhido()];
+    if (nome && item) nome.textContent = item.nome;
 
     if (cardForm) cardForm.hidden = true;
     cardOk.hidden = false;
 
     if (typeof window.esconderDock === "function") window.esconderDock();
 
-    /* A barra lê a duração do CSS a partir do mesmo número do CONFIG. */
-    if (barra) barra.style.setProperty("--dur", CONFIG.esperaDownload + "s");
-
     cardOk.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
 
-    var resta = CONFIG.esperaDownload;
-    if (contador) contador.textContent = String(resta);
+  /* =========================================================
+     GRAVAÇÃO NA PLANILHA
 
-    var t = setInterval(function () {
-      resta -= 1;
-      if (contador) contador.textContent = String(Math.max(resta, 0));
-
-      if (resta <= 0) {
-        clearInterval(t);
-        baixarPDF("auto");
-
-        var texto = cardOk.querySelector(".ok__texto");
-        if (texto) {
-          texto.innerHTML = "Download iniciado. Não encontrou o arquivo? " +
-                            "Use o botão abaixo.";
-        }
+     no-cors: o Apps Script não devolve cabeçalho CORS, então a resposta
+     fica invisível de propósito — quem confirma a gravação é a planilha.
+     keepalive: a requisição sobrevive se a pessoa fechar a aba logo depois
+     de baixar. Uma nova tentativa se a rede falhar na primeira.
+     ========================================================= */
+  function gravarLead(url, payload, tentativa) {
+    fetch(url, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).catch(function (err) {
+      console.error("[Form] Erro ao gravar lead:", err);
+      if ((tentativa || 1) < 2) {
+        setTimeout(function () { gravarLead(url, payload, 2); }, 2000);
       }
-    }, 1000);
+    });
   }
 
   /* =========================================================
      ENVIO
+
+     §7.6 — NÃO chamar form.reset(): a PixelX lê os campos no blur e o
+     reset pode fazê-la gravar valores vazios. A página não navega: troca o
+     cartão, então o pixel tem todo o tempo de que precisa.
      ========================================================= */
   function enviarInscricao() {
-    var btn = form.querySelector("button[type='submit']");
-    var rotulo = btn ? btn.querySelector("span") : null;
-    var textoOriginal = rotulo ? rotulo.textContent : "";
-
-    if (btn) {
-      btn.disabled = true;
-      if (rotulo) rotulo.textContent = "Enviando...";
-    }
-
-    var payload = {
+    var item = CATALOGO[escolhido()];
+    gravarLead(CONFIG.sheetBase + "?aba=" + item.aba, {
       nome: nomeInput.value.trim(),
       email: emailInput.value.trim(),
       telefone: telefoneInput.value.trim(),
@@ -451,45 +448,13 @@
       utm_medium: utm("utm_medium"),
       utm_campaign: utm("utm_campaign"),
       utm_content: utm("utm_content")
-    };
+    });
 
-    /* O Lead já está a caminho: a regra do painel disparou no `submit`, que
-       a barreira deixou propagar. Daqui para baixo é só a nossa parte —
-       gravar e entregar o material.
+    track("cadastro_material", { produto: item.nome, concurso: escolhido() });
 
-       1. Grava na planilha.
-          O no-cors esconde a resposta — é esperado: o Apps Script não devolve
-          cabeçalho CORS e uma requisição "normal" seria bloqueada pelo
-          navegador antes de chegar lá. Por isso não dá para checar o status;
-          quem confirma a gravação é a planilha. */
-    fetch(SHEET_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    })
-
-      /* 2. Confirma na tela e entrega o material.
-            §7.6 — NÃO chamar form.reset() aqui: a PixelX lê os campos no blur
-            e o reset pode fazê-la gravar valores vazios.
-
-            A página NÃO navega para lugar nenhum: ela troca o cartão e
-            espera 5s antes do download. É a situação confortável do §7.6 —
-            o pixel tem todo o tempo de que precisa, sem corrida com um
-            redirecionamento. */
-      .then(function () {
-        track("inscricao_live", { produto: CONFIG.pagina });
-        mostrarConfirmacao();
-      })
-
-      .catch(function (err) {
-        console.error("[Form] Erro ao enviar:", err);
-        setError("email", "Erro ao enviar. Tente novamente.");
-        if (btn) {
-          btn.disabled = false;
-          if (rotulo) rotulo.textContent = textoOriginal;
-        }
-      });
+    /* Dentro do submit, ainda no gesto do usuário: o navegador não barra. */
+    baixarPDF("auto");
+    mostrarConfirmacao();
   }
 
   /* =========================================================

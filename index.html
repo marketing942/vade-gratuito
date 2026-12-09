@@ -12,22 +12,23 @@
   <!-- End Google Tag Manager -->
 
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0A0A0B">
 
-<title>Live de Redação — Prof.ª Shayenne · hoje às 19h30</title>
-<meta name="description" content="Como preparar sua redação da PMPE do zero. Ao vivo hoje às 19h30 no YouTube, com a Prof.ª Shayenne. A transmissão não fica salva. Cadastre-se e baixe o material da live.">
+<title>Vade-Mecum grátis PMPE, PCPE e PPPE — CPPEM Concursos Públicos</title>
+<meta name="description" content="Escolha e baixe grátis o Vade-Mecum 2026 da PMPE, PCPE ou PPPE, preparado pela equipe especialista do CPPEM. Cadastre-se e o download começa na hora.">
 
 <link rel="icon" href="public/favicon.ico" sizes="48x48">
 <link rel="icon" href="public/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="public/favicon-512.png" type="image/png" sizes="512x512">
-<link rel="Vapple-touch-icon" href="public/favicon-192.png">
+<link rel="apple-touch-icon" href="public/favicon-192.png">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CPPEM Concursos Públicos">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Live de Redação com a Prof.ª Shayenne — hoje às 19h30">
-<meta property="og:description" content="Como preparar sua redação da PMPE do zero. Ao vivo no YouTube, sem gravação. Cadastre-se e baixe o material.">
+<meta property="og:title" content="Vade-Mecum 2026 grátis: PMPE, PCPE ou PPPE — CPPEM">
+<meta property="og:description" content="Escolha o seu: Polícia Militar, Polícia Civil ou Polícia Penal de Pernambuco. A legislação do concurso em um só PDF, com download imediato e gratuito.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow">
 
@@ -35,8 +36,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="public/emblema-leao.webp" fetchpriority="high">
-<link rel="preload" as="image" href="public/brasao-pmpe.png" fetchpriority="high">
-<link rel="preload" as="image" href="public/banner-shayenne-mobile.webp" media="(max-width: 760px)" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -53,58 +52,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <img src="public/logo-cppem.png" alt="CPPEM Concursos Públicos" width="700" height="239">
     </a>
     <span class="header__live" aria-hidden="true">
-      <span class="dot"></span>Hoje · 19h30
+      <span class="dot"></span>PDF gratuito
     </span>
-    <!-- Gancho 1 de 5. Sempre à vista: quem rolou longe do formulário volta
-         para ele em um clique, sem ter de procurar. -->
-    <a class="btn btn--sm js-ancora" href="#cadastro"><span>Quero o material</span></a>
+    <!-- Gancho 1 de 5. Sempre à vista. -->
+    <a class="btn btn--sm js-ancora" href="#cadastro"><span>Baixar grátis</span></a>
   </div>
 </header>
 
 <main id="topo">
 
 <section class="hero">
-  <!-- Fundo em quatro camadas, a mesma receita da isolada: a imagem embaixo,
-       a sombra que a escurece para o texto poder viver em cima, a malha de
-       1px e o clarão vermelho que respira.
-
-       A imagem vem por CSS, não por <img>, porque ela MUDA DE PAPEL com a
-       tela: no desktop é o emblema do leão (a Shayenne não cabe entre o
-       texto e o formulário sem ficar com o rosto atrás do cartão); no
-       celular, coluna única, é ela inteira. Ver scripts/crop-banner-shayenne.py. -->
+  <!-- Fundo: a entrada do emblema do CPPEM, a malha e o clarão. Ver README. -->
   <div class="hero__bg" aria-hidden="true">
-    <span class="hero__photo"></span>
-
-    <!-- O CHOQUE. Não são dois emblemas lado a lado: é UM emblema só,
-         metade leão do CPPEM (lado esquerdo) e metade brasão da PMPE (lado
-         direito), partidos pelo próprio eixo e separados por um corte fino.
-         Cada metade entra pelo seu lado, elas se encontram no centro e
-         fecham a figura — "estamos juntos" dito pela forma.
-
-         Cada metade é uma caixa com METADE da largura do emblema inteiro,
-         com a imagem de fundo na altura cheia: `background-position: left`
-         mostra o lado esquerdo, `right` mostra o direito. Assim o corte cai
-         exatamente no eixo de cada logo, sem recorte em arquivo.
-
-         É tudo CSS, sem uma linha de JS: a cena é uma sequência de delays
-         calculados sobre --ch-entra e --ch-voo (ver styles.css). Com JS
-         orquestrando, um erro ali poderia travar a página — e esta página
-         existe para captar lead, não para exibir animação. Pelo mesmo
-         motivo NADA do conteúdo espera o choque: o formulário está
-         preenchível desde o primeiro quadro. -->
     <div class="choque">
       <div class="choque__par">
-        <span class="choque__metade choque__metade--cppem"></span>
-        <span class="choque__corte"></span>
-        <span class="choque__metade choque__metade--pmpe"></span>
+        <span class="choque__emblema"></span>
       </div>
     </div>
 
     <span class="hero__shade"></span>
     <span class="hero__grid"></span>
 
-    <!-- Clarão e anéis ficam ACIMA da sombra: são o estouro do impacto, e
-         sob a sombra eles chegariam abafados. -->
     <div class="impacto">
       <span class="impacto__clarao"></span>
       <span class="impacto__risco"></span>
@@ -120,45 +88,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- ─── coluna esquerda: a oferta ─────────────────── -->
     <div class="pitch">
-      <span class="eyebrow eyebrow--ember eyebrow--hoje"><span class="dot"></span>Só hoje</span>
+      <span class="eyebrow eyebrow--selo">Material gratuito · 2026</span>
 
       <h1 class="hero__title">
-        Como preparar sua redação da <em>PMPE do zero</em>
+        Vade-Mecum grátis para o seu <em>concurso em Pernambuco</em>
       </h1>
 
       <p class="hero__lead">
-        Uma aula ao vivo com a <strong>Prof.ª Shayenne</strong> para quem olha a folha
-        de redação e não sabe por onde começar. Do zero: o que a banca cobra, como
-        montar a estrutura e o que treinar primeiro.
+        Escolha o seu — <strong>Polícia Militar</strong>, <strong>Polícia Civil</strong> ou
+        <strong>Polícia Penal</strong> — e receba a legislação do concurso reunida em um só PDF,
+        organizada pela <strong>equipe especialista do CPPEM</strong>.
       </p>
 
-      <!-- Uma linha no lugar dos três quadros que estavam aqui: "19h30" já
-           está no selo do topo e na contagem, e "sem gravação" é o aviso
-           logo abaixo. Repetir os três em caixas competia com o formulário
-           e cobria a foto sem acrescentar nada. -->
-      <p class="hero__onde">
-        Hoje às <b>19h30</b>, ao vivo no <b>YouTube</b>
-      </p>
-
-      <!-- A contagem subiu para cá, junto do título: é o argumento de
-           urgência da página, e no rodapé da coluna ela caía fora da tela em
-           notebook. Em uma faixa, não em três blocos empilhados. -->
-      <div class="countdown" id="countdown" role="timer" aria-live="off">
-        <span class="countdown__label">Começa em</span>
-        <div class="countdown__clock">
-          <div class="countdown__unit"><b id="cdH">--</b><span>h</span></div>
-          <i aria-hidden="true">:</i>
-          <div class="countdown__unit"><b id="cdM">--</b><span>min</span></div>
-          <i aria-hidden="true">:</i>
-          <div class="countdown__unit"><b id="cdS">--</b><span>seg</span></div>
-        </div>
-      </div>
-
-      <div class="alert">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
-        <p>A live <strong>não fica salva</strong> no YouTube.</p>
-      </div>
-
+      <ul class="checks">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+          <span><b>Tudo em um arquivo</b> para estudar no celular ou imprimir</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+          <span><b>Organizado por especialistas</b> em concursos policiais</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+          <span><b>Download na hora</b>, logo depois do cadastro</span>
+        </li>
+      </ul>
     </div>
 
     <!-- ─── coluna direita: o formulário ──────────────── -->
@@ -167,12 +122,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- Estado 1: o formulário. -->
       <div class="cadastro__card" id="cardForm">
         <span class="cadastro__eyebrow">Acesso gratuito</span>
-        <h2 class="cadastro__titulo">Cadastre-se e baixe o <em>material da live</em></h2>
-        <p class="cadastro__sub">Preencha os dados e o download do PDF começa na sequência.</p>
+        <h2 class="cadastro__titulo">Escolha o seu <em>Vade-Mecum</em></h2>
+        <p class="cadastro__sub">Selecione o concurso, preencha os dados e o download começa na hora.</p>
 
         <!-- ⚠ NOMENCLATURA CANÔNICA — TRACKING.md §6.0. Não é estilo, é o
              VÍNCULO: trocar um destes nomes faz o Lead não chegar ao Meta.
-             Copiada igual à da operacao-alvorada e da mentoria-individual.
 
                <form>   id = IPEyzyfmJhKQEYIXAlZH (o id do painel da PixelX,
                              o mesmo das outras landings do CPPEM)
@@ -183,13 +137,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                botão    id = lead_submit  type = submit
                erros    data-error-for = name | email | phone
 
-             Cada input precisa de id E name: a máscara da PixelX lê SÓ o
-             name, sem reserva (§6.1).
-
              O Lead é disparado pelo PAINEL (Modelo A). A barreira de submit
-             do script.js PROPAGA quando os dados são válidos — cortar ali
-             zeraria a conversão. Por isso o site não tem emissor próprio. -->
+             do script.js PROPAGA quando os dados são válidos. -->
         <form class="form" name="lead_form" id="IPEyzyfmJhKQEYIXAlZH" novalidate>
+
+          <!-- PASSO 1: a escolha. O value de cada opção é a chave do
+               CATALOGO no script.js (PDF, aba da planilha, nome do arquivo).
+               O name "concurso" fica fora da nomenclatura canônica de
+               propósito: não é campo de pixel. -->
+          <fieldset class="escolha" id="escolha">
+            <legend class="escolha__legenda"><b>1</b> Qual concurso você vai fazer?</legend>
+
+            <label class="opcao">
+              <input type="radio" name="concurso" value="pmpe">
+              <span class="opcao__sigla">PM</span>
+              <span class="opcao__txt"><b>Polícia Militar</b><small>PMPE · 216 páginas</small></span>
+            </label>
+            <label class="opcao">
+              <input type="radio" name="concurso" value="pcpe">
+              <span class="opcao__sigla">PC</span>
+              <span class="opcao__txt"><b>Polícia Civil</b><small>PCPE · 324 páginas</small></span>
+            </label>
+            <label class="opcao">
+              <input type="radio" name="concurso" value="pppe">
+              <span class="opcao__sigla">PP</span>
+              <span class="opcao__txt"><b>Polícia Penal</b><small>PPPE · 563 páginas</small></span>
+            </label>
+
+            <span class="error" data-error-for="concurso"></span>
+          </fieldset>
+
+          <!-- PASSO 2: os dados. Fica recolhido até a escolha. -->
+          <div class="dados" id="dados">
+          <p class="escolha__legenda"><b>2</b> Para onde enviamos?</p>
 
           <div class="field">
             <label for="lead_name">Nome e sobrenome</label>
@@ -213,142 +193,140 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
 
           <button type="submit" class="btn btn--block" id="lead_submit">
-            <span>Quero meu acesso</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            <span>Baixar meu Vade-Mecum</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
           </button>
 
-          <p class="note">Gratuito · Seus dados estão seguros · Sem spam.</p>
+          <p class="note">100% gratuito · Seus dados estão seguros · Sem spam.</p>
+          </div>
         </form>
       </div>
 
-      <!-- Estado 2: confirmação, contagem de 5s e download. -->
+      <!-- Estado 2: confirmação. O download já começou no clique. -->
       <div class="cadastro__card cadastro__card--ok" id="cardOk" hidden>
         <span class="ok__check" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
         </span>
 
-        <h2 class="cadastro__titulo">Cadastro confirmado</h2>
+        <h2 class="cadastro__titulo">Pronto! Seu download começou</h2>
 
         <p class="ok__texto" role="status" aria-live="polite">
-          Seu download começa em <b id="okCount">5</b> segundos.
+          O <b id="okNome">Vade-Mecum</b> está sendo salvo no seu aparelho.
+          Não apareceu? Toque no botão abaixo.
         </p>
 
-        <div class="ok__bar" aria-hidden="true"><span id="okBar"></span></div>
-
         <a class="btn btn--block" id="okDownload"
-           href="public/material-live-redacao-2711.pdf?v=2"
-           download="Live Redacao - Prof Shayenne - 27-11.pdf">
-          <span>Baixar o material agora</span>
+           href="#" download>
+          <span>Baixar novamente</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
         </a>
 
-        <a class="btn btn--ghost btn--block" id="okLive" href="#" target="_blank" rel="noopener">
-          <span>Entrar na live às 19h30</span>
-        </a>
-
         <p class="note">
-          Guarde este link: a aula começa <b>hoje às 19h30</b> e não fica gravada.
+          Bons estudos! Fique de olho no seu <b>WhatsApp</b> e <b>e-mail</b>:
+          a equipe CPPEM manda novidades do seu concurso por lá.
         </p>
       </div>
 
     </div>
 
-    <!-- A assinatura da professora vem DEPOIS do formulário no HTML de
-         propósito: no celular, cada bloco a mais antes do form é um motivo a
-         mais para a pessoa não chegar nele. No desktop o grid a devolve para
-         baixo da coluna de texto, à esquerda. -->
+    <!-- Assinatura da equipe: depois do formulário no HTML para não atrasá-lo
+         no celular; no desktop o grid a devolve para baixo do texto. -->
     <div class="pitch__after">
       <figure class="prof">
-        <img src="public/shayenne.webp" alt="Prof.ª Shayenne" width="632" height="716" loading="lazy" decoding="async">
+        <img src="public/emblema-leao.webp" alt="" width="400" height="465" loading="lazy" decoding="async">
         <figcaption>
-          <b>Prof.ª Shayenne</b>
-          <span>Aprovada em <b>8 concursos públicos</b> · CPPEM</span>
+          <b>Equipe especialista CPPEM</b>
+          <span>Preparação focada em <b>concursos policiais</b> de Pernambuco</span>
         </figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<!-- ─── QUEM É A PROFESSORA ──────────────────────────── -->
-<!-- Vem ANTES do conteúdo da aula de propósito: muita gente chega aqui por
-     anúncio e não conhece a Shayenne. Saber quem vai ensinar pesa mais, na
-     hora de decidir assistir, do que a lista de tópicos. Os números são os
-     mesmos da isolada (../isoladaShayenne/index.html, seção #professora). -->
-<section class="section section--prof" id="professora">
+<!-- ─── OS TRÊS VADE-MECUNS ──────────────────────────── -->
+<!-- Cada card é também um atalho: "Quero este" já marca a opção no
+     formulário (data-escolher) e leva a pessoa até ele. -->
+<section class="section" id="conteudo">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow">Escolha o seu</span>
+      <h2 class="h2">Um Vade-Mecum para cada <em>concurso policial de PE</em></h2>
+    </div>
+
+    <div class="cards">
+      <article class="card card--vm">
+        <b>PMPE · 216 páginas</b>
+        <h3>Polícia Militar de Pernambuco</h3>
+        <ul class="card__lista">
+          <li>Constituição Federal de 1988</li>
+          <li><strong>Estatuto dos Militares de Pernambuco</strong></li>
+          <li>Legislação penal especial: abuso de autoridade, tortura, Maria da Penha, crimes hediondos, drogas e mais</li>
+          <li>ECA, Estatuto da Pessoa Idosa e Estatuto da Juventude</li>
+        </ul>
+        <a class="btn btn--ghost btn--block js-ancora" href="#cadastro" data-escolher="pmpe"><span>Quero o da PM</span></a>
+      </article>
+      <article class="card card--vm">
+        <b>PCPE · 324 páginas</b>
+        <h3>Polícia Civil de Pernambuco</h3>
+        <ul class="card__lista">
+          <li>Constituição Federal e Constituição de Pernambuco</li>
+          <li><strong>Código Penal e Código de Processo Penal</strong></li>
+          <li>Legislação penal especial, prisão temporária e Juizados Especiais</li>
+          <li><strong>Estatuto do Policial Civil</strong> e Estatuto do Servidor de PE</li>
+        </ul>
+        <a class="btn btn--ghost btn--block js-ancora" href="#cadastro" data-escolher="pcpe"><span>Quero o da PC</span></a>
+      </article>
+      <article class="card card--vm">
+        <b>PPPE · 563 páginas</b>
+        <h3>Polícia Penal de Pernambuco</h3>
+        <ul class="card__lista">
+          <li>Constituição Federal e Constituição de Pernambuco</li>
+          <li><strong>Lei de Execução Penal</strong> e Sistema Penitenciário Federal</li>
+          <li>Código Penal, Código de Processo Penal e legislação penal especial</li>
+          <li>Lavagem de dinheiro, crimes de trânsito, eleitorais e Estatuto do Desarmamento</li>
+          <li>Legislação estadual do servidor e da Polícia Penal</li>
+        </ul>
+        <a class="btn btn--ghost btn--block js-ancora" href="#cadastro" data-escolher="pppe"><span>Quero o da PP</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─── QUEM PREPAROU ────────────────────────────────── -->
+<section class="section section--prof" id="equipe">
   <div class="wrap bio">
-    <figure class="bio__foto">
-      <img src="public/shayenne.webp" alt="Prof.ª Shayenne" width="632" height="716" loading="lazy" decoding="async">
-      <figcaption><b>8</b><span>aprovações em<br>concursos públicos</span></figcaption>
+    <figure class="bio__foto bio__foto--emblema">
+      <img src="public/emblema-leao.webp" alt="Emblema do CPPEM" width="400" height="465" loading="lazy" decoding="async">
     </figure>
 
     <div class="bio__txt">
-      <span class="eyebrow">Quem dá a aula</span>
-      <h2 class="h2">Prof.ª <em>Shayenne</em></h2>
+      <span class="eyebrow">Quem preparou</span>
+      <h2 class="h2">A equipe especialista do <em>CPPEM</em></h2>
       <p class="bio__lead">
-        Aprovada em <strong>8 concursos públicos</strong>, Shayenne sabe por
-        experiência própria o que é sentar diante da folha de redação com a
-        vaga em jogo. É esse olhar de quem passou que ela leva para a aula: o
-        que a banca valoriza, o que ela desconta e o que separa o texto
-        mediano do texto aprovado.
+        Os Vade-Mecuns foram montados pelo time de professores do <strong>CPPEM Concursos
+        Públicos</strong>, que prepara candidatos para as carreiras policiais de
+        Pernambuco. Reunimos nos materiais o que a gente mesmo usa em sala de aula —
+        para você estudar a legislação do jeito certo desde o primeiro dia.
       </p>
 
-      <ul class="aprov">
-        <li><b>5º lugar</b><span>GCM São João</span></li>
-        <li><b>47º lugar</b><span>PMPB · ampla concorrência</span></li>
-        <li><b>Aprovada</b><span>PMPE 2024</span></li>
-        <li><b>Aprovada</b><span>GCM Santa Cruz do Capibaribe</span></li>
-        <li class="aprov--wide"><b>90% de acerto</b><span>Polícia Penal RN · aguardando resultado final</span></li>
-      </ul>
-
-      <blockquote class="quote">
-        “Redação não se aprende lendo. Se aprende escrevendo, errando e
-        reescrevendo com alguém apontando o caminho.”
-      </blockquote>
-
-      <!-- Gancho 3 de 5: logo depois da prova social. É o ponto em que a
-           pessoa acabou de descobrir quem ela é — e o momento de maior
-           disposição para se inscrever. -->
+      <!-- Gancho 3 de 5: logo depois de saber quem fez o material. -->
       <a class="btn js-ancora" href="#cadastro">
-        <span>Quero assistir à aula dela</span>
+        <span>Quero meu Vade-Mecum</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </a>
     </div>
   </div>
 </section>
 
-<!-- ─── O QUE VAI SER VISTO ──────────────────────────── -->
-<section class="section" id="conteudo">
+<!-- ─── FECHO ────────────────────────────────────────── -->
+<section class="section section--fecho">
   <div class="wrap">
-    <div class="section__head">
-      <span class="eyebrow">Na aula de hoje</span>
-      <h2 class="h2">Do zero até a <em>primeira redação treinada</em></h2>
-    </div>
-
-    <div class="cards">
-      <article class="card">
-        <b>01</b>
-        <h3>O que a banca cobra</h3>
-        <p>Como a prova de redação da PMPE é avaliada e onde estão os pontos que o candidato perde sem perceber.</p>
-      </article>
-      <article class="card">
-        <b>02</b>
-        <h3>A estrutura que funciona</h3>
-        <p>Introdução, desenvolvimento e conclusão em um esqueleto simples, para você escrever sem travar na folha.</p>
-      </article>
-      <article class="card">
-        <b>03</b>
-        <h3>Começando de verdade</h3>
-        <p>O que treinar na primeira semana, com que frequência escrever e como corrigir o próprio texto.</p>
-      </article>
-    </div>
-
-    <!-- Gancho 4 de 5: o fecho da página. Repete o prazo porque é o último
-         lugar onde ele ainda muda a decisão. -->
+    <!-- Gancho 4 de 5: o fecho da página. -->
     <div class="cta-faixa">
-      <p>A aula é hoje às <b>19h30</b> e <b>não fica salva</b>.</p>
+      <p>PM, PC ou PP: <b>gratuito</b> e com <b>download imediato</b>.</p>
       <a class="btn btn--lg js-ancora" href="#cadastro">
-        <span>Garantir meu acesso</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        <span>Baixar agora</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
       </a>
     </div>
   </div>
@@ -357,15 +335,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </main>
 
 <!-- ─── BARRA FIXA DO CELULAR (gancho 5 de 5) ────────────
-     Só no celular, e só depois que o formulário sai da tela: enquanto ele
-     está à vista a barra seria concorrência dele, não ajuda. Some de novo na
-     tela de confirmação, quando o cadastro já foi feito. -->
+     Só no celular, e só depois que o formulário sai da tela. Some de vez
+     depois do cadastro. -->
 <div class="dock" id="dock" hidden>
   <div class="dock__txt">
-    <b>Hoje, 19h30</b>
-    <small>Sem gravação</small>
+    <b>Vade-Mecum 2026</b>
+    <small>PM · PC · PP grátis</small>
   </div>
-  <a class="btn btn--sm js-ancora" href="#cadastro"><span>Quero o material</span></a>
+  <a class="btn btn--sm js-ancora" href="#cadastro"><span>Baixar grátis</span></a>
 </div>
 
 <footer class="footer">
